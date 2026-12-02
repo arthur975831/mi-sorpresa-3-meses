@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2d142c" />
+  <title>Felices 3 Meses, Mi Amor ❤️</title>
+  <meta name="description" content="Una pequeña historia interactiva para celebrar nuestros primeros 3 meses juntos." />
+
+  <!-- =========================================================
+       METADATOS OPEN GRAPH (Vista previa al enviar por WhatsApp)
+       Reemplaza "TU-USUARIO" por tu usuario de GitHub.
+       ========================================================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Nuestra Historia • 3 Meses" />
+  <meta property="og:title" content="Tengo una pequeña sorpresa para ti... ❤️" />
+  <meta property="og:description" content="3 meses juntos, miles de momentos favoritos y todo lo que aún nos queda por vivir." />
+  <meta property="og:url" content="https://arthur975831.github.io/mi-sorpresa-3-meses/" />
+  <meta property="og:image" content="https://arthur975831.github.io/mi-sorpresa-3-meses/assets/fotos/portada-whatsapp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / WhatsApp fallback -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tengo una pequeña sorpresa para ti... ❤️" />
+  <meta name="twitter:description" content="3 meses juntos, miles de momentos favoritos y todo lo que aún nos queda por vivir." />
+  <meta name="twitter:image" content="https://arthur975831.github.io/mi-sorpresa-3-meses/assets/fotos/portada-whatsapp.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Tipografías elegantes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Estilos principales -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Lienzo global para corazones flotantes, partículas y fuegos artificiales -->
+  <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+
+  <!-- Elemento de audio (sin autoplay para compatibilidad móvil) -->
+  <audio id="bgMusic" preload="metadata" loop>
+    <source src="assets/audio/nuestra-cancion.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Control flotante de música -->
+  <button
+    type="button"
+    id="musicToggle"
+    class="music-btn"
+    aria-label="Activar o pausar música de fondo"
+    aria-pressed="false"
+  >
+    <span class="music-btn__bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-btn__label" id="musicLabel">Música</span>
+  </button>
+
+  <!-- =========================================================
+       2. PANTALLA DE BIENVENIDA
+       ========================================================= -->
+  <header id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-screen__glow" aria-hidden="true"></div>
+
+    <div class="welcome-card">
+      <div class="welcome-badge">
+        <span class="welcome-badge__dot"></span>
+        <span>3 meses juntos</span>
+      </div>
+
+      <div class="hero-heart-wrap" aria-hidden="true">
+        <div class="hero-heart-ring"></div>
+        <svg class="hero-heart" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <p class="welcome-greeting">Para <strong id="gfNameHero">mi amor</strong></p>
+      <h1 class="welcome-title">Tengo una pequeña sorpresa para ti...</h1>
+      <p class="welcome-subtitle">
+        Un pequeño rincón hecho a medida para celebrar nuestros primeros noventa días de historia.
+      </p>
+
+      <button type="button" id="openSurpriseBtn" class="btn-primary">
+        <span>Abrir mi sorpresa ❤️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL (Se revela al abrir la sorpresa)
+       ========================================================= -->
+  <main id="mainStory" class="main-story" hidden>
+
+    <!-- 3. CONTADOR DE NUESTRO AMOR -->
+    <section id="counterSection" class="section reveal">
+      <div class="container">
+        <span class="section-eyebrow">Cada instante cuenta</span>
+        <h2 class="section-title">El tiempo desde que empezamos</h2>
+        <p class="section-lead" id="relationshipStartLabel">
+          Contando cada segundo a tu lado
+        </p>
+
+        <div class="counter-grid" role="timer" aria-live="off">
+          <div class="counter-box">
+            <span class="counter-box__value" id="countMonths">3</span>
+            <span class="counter-box__label">Meses</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-box__value" id="countDays">00</span>
+            <span class="counter-box__label">Días</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-box__value" id="countHours">00</span>
+            <span class="counter-box__label">Horas</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-box__value" id="countMinutes">00</span>
+            <span class="counter-box__label">Minutos</span>
+          </div>
+          <div class="counter-box counter-box--accent">
+            <span class="counter-box__value" id="countSeconds">00</span>
+            <span class="counter-box__label">Segundos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARTA DE AMOR INTERACTIVA -->
+    <section id="letterSection" class="section reveal">
+      <div class="container">
+        <span class="section-eyebrow">Palabras sinceras</span>
+        <h2 class="section-title">Una carta para ti</h2>
+        <p class="section-lead" id="envelopeHint">Toca el sobre para abrirlo</p>
+
+        <div class="envelope-stage">
+          <button
+            type="button"
+            id="envelopeBtn"
+            class="envelope"
+            aria-expanded="false"
+            aria-controls="letterPaper"
+            aria-label="Abrir carta de amor"
+          >
+            <div class="envelope__back"></div>
+            <div class="envelope__pocket"></div>
+            <div class="envelope__flap"></div>
+            <div class="envelope__seal" aria-hidden="true">❤️</div>
+            <span class="envelope__tag">Para <span id="gfNameEnvelope">ti</span></span>
+          </button>
+
+          <article id="letterPaper" class="letter-paper" aria-hidden="true">
+            <div class="letter-paper__header">
+              <span class="letter-paper__date" id="letterDate">Nuestros 3 meses</span>
+              <span class="letter-paper__ornament">✦</span>
+            </div>
+            <div id="letterTypedBody" class="letter-paper__body"></div>
+            <div id="letterSignature" class="letter-paper__signature"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GALERÍA DE RECUERDOS -->
+    <section id="gallerySection" class="section reveal">
+      <div class="container">
+        <span class="section-eyebrow">Nuestra historia en imágenes</span>
+        <h2 class="section-title">Pequeños momentos, recuerdos gigantes</h2>
+        <p class="section-lead">
+          Toca cualquier tarjeta para ver el recuerdo en detalle.
+        </p>
+
+        <div id="galleryGrid" class="gallery-grid">
+          <!-- Las tarjetas de fotos se generan dinámicamente desde js/script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECCIÓN: 3 RAZONES POR LAS QUE TE ELIJO -->
+    <section id="reasonsSection" class="section reveal">
+      <div class="container">
+        <span class="section-eyebrow">Un motivo por cada mes</span>
+        <h2 class="section-title">3 razones por las que te elijo</h2>
+        <p class="section-lead">Toca cada tarjeta para descubrir lo que hay detrás.</p>
+
+        <div id="reasonsGrid" class="reasons-grid">
+          <!-- Las 3 flip-cards se generan dinámicamente desde js/script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACCIÓN ESPECIAL -->
+    <section id="questionSection" class="section reveal">
+      <div class="container">
+        <div class="question-card">
+          <span class="section-eyebrow">Pregunta importante</span>
+          <h2 class="section-title">¿Volverías a elegirme?</h2>
+          <p class="section-lead">No vale dudar demasiado...</p>
+
+          <div class="question-actions">
+            <button type="button" id="btnYesForever" class="btn-choice btn-choice--primary">
+              Sí, mil veces ❤️
+            </button>
+            <button type="button" id="btnObviously" class="btn-choice btn-choice--secondary">
+              Obviamente, tontito 💗
+            </button>
+          </div>
+
+          <div id="questionResponse" class="question-response" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SORPRESA FINAL -->
+    <footer id="finaleSection" class="section finale-section reveal">
+      <div class="container finale-container">
+        <div class="finale-glow" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          id="finaleHeartBtn"
+          class="finale-heart-btn"
+          aria-label="Tocar corazón central para lanzar fuegos artificiales de amor"
+        >
+          <span class="finale-heart-btn__ring"></span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+        <span class="finale-tap-hint">Toca el corazón para celebrar ✨</span>
+
+        <h2 class="finale-title">Felices 3 meses, mi amor ❤️</h2>
+        <p class="finale-subtitle">
+          Esto es solamente el comienzo de muchos recuerdos, risas y aventuras que todavía nos quedan por vivir juntos.
+        </p>
+
+        <p class="finale-sign">Con todo mi cariño, <span id="myNameFooter">tu novio</span></p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal ligero para ampliar fotografías de la galería -->
+  <div id="photoModal" class="photo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="photo-modal__backdrop" id="photoModalBackdrop"></div>
+    <div class="photo-modal__content">
+      <button type="button" id="photoModalClose" class="photo-modal__close" aria-label="Cerrar imagen">✕</button>
+      <div id="photoModalMedia" class="photo-modal__media"></div>
+      <p id="photoModalCaption" class="photo-modal__caption"></p>
+    </div>
+  </div>
+
+  <!-- Lógica principal -->
+  <script src="js/script.js"></script>
+</body>
+</html>
