@@ -9,7 +9,6 @@ const CONFIG = {
 
   // 2. FECHA Y HORA EXACTAS DE INICIO DE NOVIAZGO
   // Formato ISO: 'AAAA-MM-DDTHH:MM:SS' (Hora local en formato 24 horas)
-  // IMPORTANTE: Reemplaza este valor por su fecha y hora reales.
   fechaInicio: '2026-10-03T10:00:00',
 
   // 3. Texto de la carta interactiva (usa \n\n para separar párrafos)
@@ -20,7 +19,7 @@ const CONFIG = {
     'Estos noventa días son apenas nuestras primeras páginas, y me ilusiona todo lo que nos falta por descubrir, reír y construir juntos.',
   firmaCarta: 'Siempre tuyo ❤️',
 
- // 4. Galería de recuerdos
+  // 4. Galería de recuerdos (rutas exactas de tus archivos en assets/fotos/)
   recuerdos: [
     {
       imagen: 'assets/fotos/recuerdo-1.jpeg',
@@ -76,6 +75,7 @@ const CONFIG = {
 
   // 7. Ruta de tu canción romántica en MP3 dentro de assets/audio/
   rutaAudio: 'assets/audio/cancion-romantic.mp3'
+};
 
 /* ==========================================================================
    INICIALIZACIÓN DE LA APLICACIÓN
