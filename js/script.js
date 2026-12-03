@@ -20,25 +20,30 @@ const CONFIG = {
     'Estos noventa días son apenas nuestras primeras páginas, y me ilusiona todo lo que nos falta por descubrir, reír y construir juntos.',
   firmaCarta: 'Siempre tuyo ❤️',
 
-  // 4. Galería de recuerdos (coloca tus fotos en assets/fotos/ y actualiza las rutas)
+ // 4. Galería de recuerdos
   recuerdos: [
     {
-      imagen: 'assets/fotos/recuerdo-1.jpg',
+      imagen: 'assets/fotos/recuerdo-1.jpeg',
       etiqueta: 'El comienzo',
       descripcion: 'El día en que todo empezó y supe que quería compartir mis días contigo.'
     },
     {
-      imagen: 'assets/fotos/recuerdo-2.jpg',
+      imagen: 'assets/fotos/hamburguesa.jpeg',
       etiqueta: 'La hamburguesa que cruzó nuestros caminos',
       descripcion: 'Uno de esos momentos simples que se quedan guardados para siempre.'
     },
     {
-      imagen: 'assets/fotos/recuerdo-3.jpg',
+      imagen: 'assets/fotos/recuerdo-2.jpeg',
       etiqueta: 'Cómplices',
       descripcion: 'Contigo cualquier plan improvisado se convierte en mi lugar favorito.'
     },
     {
-      imagen: 'assets/fotos/recuerdo-4.jpg',
+      imagen: 'assets/fotos/recuerdo-3.jpeg',
+      etiqueta: 'Recuerdos bonitos',
+      descripcion: 'Momentos que guardo con mucho cariño de estos primeros meses.'
+    },
+    {
+      imagen: 'assets/fotos/recuerdo-4.jpeg',
       etiqueta: 'Tres meses después',
       descripcion: 'Mirando atrás con gratitud y hacia adelante con muchísimas ganas.'
     }
@@ -70,8 +75,7 @@ const CONFIG = {
   },
 
   // 7. Ruta de tu canción romántica en MP3 dentro de assets/audio/
-  rutaAudio: 'assets/audio/nuestra-cancion.mp3'
-};
+  rutaAudio: 'assets/audio/cancion-romantic.mp3'
 
 /* ==========================================================================
    INICIALIZACIÓN DE LA APLICACIÓN
