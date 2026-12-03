@@ -286,26 +286,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     welcomeScreen.classList.add('is-leaving');
     setTimeout(() => {
+      welcomeScreen.style.display = 'none';
       welcomeScreen.hidden = true;
       document.body.classList.remove('is-locked');
+      document.documentElement.style.overflowY = 'auto';
+      document.body.style.overflowY = 'auto';
+      document.body.style.touchAction = 'pan-y';
       mainStory.hidden = false;
 
       if (scrollDownHint) {
-        scrollDownHint.hidden = false;
-        scrollDownHint.style.display = 'flex';
-        scrollDownHint.style.opacity = '1';
+        scrollDownHint.classList.add('is-shown');
 
         const hideScrollHint = () => {
-          if (window.scrollY > 30) {
-            scrollDownHint.style.opacity = '0';
-            setTimeout(() => {
-              scrollDownHint.style.display = 'none';
-              scrollDownHint.hidden = true;
-            }, 500);
+          if (window.scrollY > 15) {
+            scrollDownHint.classList.remove('is-shown');
             window.removeEventListener('scroll', hideScrollHint);
+            window.removeEventListener('touchmove', hideScrollHint);
           }
         };
         window.addEventListener('scroll', hideScrollHint, { passive: true });
+        window.addEventListener('touchmove', hideScrollHint, { passive: true });
       }
 
       requestAnimationFrame(() => {
