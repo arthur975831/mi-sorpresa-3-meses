@@ -60,6 +60,17 @@
     <span class="music-btn__label" id="musicLabel">Música</span>
   </button>
 
+  <!-- Indicador visible al desaparecer la tarjeta inicial -->
+  <div
+    id="scrollDownHint"
+    hidden
+    style="position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; pointer-events: none; transition: opacity 0.5s ease;"
+  >
+    <div style="background: rgba(45, 20, 44, 0.78); border: 1px solid rgba(255, 214, 229, 0.35); backdrop-filter: blur(8px); padding: 14px 26px; border-radius: 999px; color: #ffd6e5; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
+      ↓ Desliza hacia abajo ↓
+    </div>
+  </div>
+
   <!-- =========================================================
        2. PANTALLA DE BIENVENIDA
        ========================================================= -->
@@ -95,10 +106,6 @@
        CONTENIDO PRINCIPAL (Se revela al abrir la sorpresa)
        ========================================================= -->
   <main id="mainStory" class="main-story" hidden>
-
-    <div id="scrollDownHint" class="scroll-hint-banner" style="text-align: center; padding: 28px 16px 4px; color: #ffd6e5; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase;">
-      <span>↓ Desliza hacia abajo ↓</span>
-    </div>
 
     <!-- 3. CONTADOR DE NUESTRO AMOR -->
     <section id="counterSection" class="section reveal">
