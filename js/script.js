@@ -273,6 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const welcomeScreen = document.getElementById('welcomeScreen');
   const openSurpriseBtn = document.getElementById('openSurpriseBtn');
   const mainStory = document.getElementById('mainStory');
+  const scrollDownHint = document.getElementById('scrollDownHint');
 
   document.body.classList.add('is-locked');
 
@@ -288,6 +289,25 @@ document.addEventListener('DOMContentLoaded', () => {
       welcomeScreen.hidden = true;
       document.body.classList.remove('is-locked');
       mainStory.hidden = false;
+
+      if (scrollDownHint) {
+        scrollDownHint.hidden = false;
+        scrollDownHint.style.display = 'flex';
+        scrollDownHint.style.opacity = '1';
+
+        const hideScrollHint = () => {
+          if (window.scrollY > 30) {
+            scrollDownHint.style.opacity = '0';
+            setTimeout(() => {
+              scrollDownHint.style.display = 'none';
+              scrollDownHint.hidden = true;
+            }, 500);
+            window.removeEventListener('scroll', hideScrollHint);
+          }
+        };
+        window.addEventListener('scroll', hideScrollHint, { passive: true });
+      }
+
       requestAnimationFrame(() => {
         mainStory.classList.add('is-visible');
         observeSections();
